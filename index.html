@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Entenda o racismo ambiental, conheça realidades brasileiras e descubra caminhos para a justiça ambiental."
+    />
+    <meta name="theme-color" content="#39264f" />
+    <title>Racismo ambiental: o território importa | Raízes</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2339264f%22/%3E%3Cpath%20d%3D%22M9%2024V8h7a5%205%200%200%201%200%2010H9m7%200%207%206%22%20fill%3D%22none%22%20stroke%3D%22%23f4eee2%22%20stroke-width%3D%223%22/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <style>
+      .hero-carousel {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 650px;
+        overflow: hidden;
+      }
+      .hero-carousel .carousel-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1.4s ease;
+        z-index: 0;
+      }
+      .hero-carousel .carousel-slide.active {
+        opacity: 1;
+        z-index: 1;
+      }
+      .hero-carousel .carousel-slide img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .hero-carousel .carousel-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 1.5rem;
+        background: transparent;
+        pointer-events: none;
+      }
+      .hero-carousel .carousel-tagline {
+        color: #f4eee2;
+        font-size: 1.1rem;
+        font-style: italic;
+        text-align: center;
+        margin: 0 0 0.75rem;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      }
+      .hero-carousel .carousel-dots {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        pointer-events: all;
+      }
+      .hero-carousel .carousel-dots button {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(246, 240, 233, 0.38);
+        cursor: pointer;
+        padding: 0;
+        transition: background 0.4s;
+      }
+      .hero-carousel .carousel-dots button.active {
+        background: #f4eee2;
+      }
+      .territory-photo.has-carousel {
+        padding: 0;
+        overflow: hidden;
+        min-height: 650px;
+      }
+      .territory-photo.has-carousel .missing-photo {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="reading-progress-track" aria-hidden="true"></div>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Raízes, página inicial"
+          >raízes<span aria-hidden="true">.</span></a
+        ><button
+          class="menu-toggle"
+          aria-controls="navegacao"
+          aria-expanded="false"
+        >
+          Menu <span aria-hidden="true">☰</span>
+        </button>
+        <nav id="navegacao" aria-label="Principal">
+          <a href="index.html" aria-current="page">Início</a
+          ><a href="conceito.html">Entenda</a
+          ><a href="realidades.html">No Brasil</a
+          ><a href="caminhos.html">Caminhos</a><a href="casos.html">Casos</a
+          ><a href="mapa.html">Mapa de Casos</a><a href="fontes.html">Fontes</a>
+        </nav>
+        <span class="header-note">Território. Justiça. Futuro.</span>
+      </div>
+    </header>
+    <main id="conteudo">
+      <div class="audio-toolbar toolbar" hidden>
+        <button class="text-button" data-speak>Ouvir esta página</button
+        ><button class="text-button" data-pause>Pausar</button
+        ><button class="text-button" data-stop>Parar</button
+        ><span class="audio-status" role="status"></span>
+      </div>
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>O ambiente<br />é de todos.<br /><em>O risco, não.</em></h1>
+          <p>
+            Racismo ambiental é quando a raça e o território influenciam quem
+            vive mais perto do risco — e mais longe da proteção e dignidade.
+          </p>
+          <a class="button" href="conceito.html">Entenda o racismo ambiental</a>
+          <div class="hero-bottom">
+            <span>Um olhar para o Brasil</span
+            ><a href="#questao"
+              >Explore o tema <span aria-hidden="true">↓</span></a
+            >
+          </div>
+        </div>
+        <figure class="territory-photo has-carousel">
+          <div class="missing-photo">
+            <p>Territórios são feitos de histórias.</p>
+            <p class="source-note">
+              Fotografia original não incluída nos anexos. Reposição do arquivo
+              e licença: A verificar.
+            </p>
+          </div>
+          <div
+            class="hero-carousel"
+            id="heroCarousel"
+            aria-label="Carrossel de fotografias de territórios"
+            role="region"
+          >
+            <div
+              class="carousel-slide active"
+              role="group"
+              aria-label="Slide 1 de 3"
+            >
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRprMIaSk3XcOVk7uEzYPaC3LlW4mROL-fxy9PRsxGXNecHvWfb72OIcCz6&s=10" alt="Fotografia do territ?rio, imagem 1" />
+            </div>
+            <div class="carousel-slide" role="group" aria-label="Slide 2 de 3">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0R_5bsPDMyeoOSPq1PbiCVohHSRkDSmSJ0qWkYG0iHp-MIBXpJ2FILv4&s=10" alt="Fotografia do territ?rio, imagem 2" />
+            </div>
+            <div class="carousel-slide" role="group" aria-label="Slide 3 de 3">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpGwe7eOh6AXCIn-2veamr31A86kn_WD0g229Z9Q_4S2tR75Fmv_VAOfk&s=10" alt="Fotografia do territ?rio, imagem 3" />
+            </div>
+            <div class="carousel-overlay">
+              <p class="carousel-tagline">
+                Territórios são feitos de histórias.
+              </p>
+              <div
+                class="carousel-dots"
+                role="tablist"
+                aria-label="Slides do carrossel"
+              >
+                <button
+                  class="active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-label="Ir para slide 1"
+                  data-index="0"
+                ></button
+                ><button
+                  role="tab"
+                  aria-selected="false"
+                  aria-label="Ir para slide 2"
+                  data-index="1"
+                ></button
+                ><button
+                  role="tab"
+                  aria-selected="false"
+                  aria-label="Ir para slide 3"
+                  data-index="2"
+                ></button>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            Área reservada para imagem<br /><a href="fontes.html#imagem"
+              >Crédito e licença a preencher</a
+            >
+          </figcaption>
+        </figure>
+        <div class="photo-caption">
+          O lugar onde se vive não deveria definir o direito de viver bem.
+        </div>
+      </section>
+      <section class="intro section" id="questao">
+        <div class="section-side"></div>
+        <div>
+          <h2>Nem toda injustiça<br />aparece <em>no mapa.</em></h2>
+          <p class="lead">
+            Quem tem água limpa? Quem respira ar poluído? Quem é ouvido quando o
+            bairro precisa mudar?
+          </p>
+          <p>
+            Olhar para essas perguntas revela que os danos ambientais não se
+            distribuem de maneira igual. Populações negras, indígenas e
+            comunidades tradicionais enfrentam formas específicas de exclusão.
+          </p>
+          <a class="text-link" href="conceito.html"
+            >Conheça o conceito e suas diferenças</a
+          >
+        </div>
+        <figure class="intro-media">
+          <div class="media-slot media-image-slot"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rocinha_by_Diego_Baravelli.jpg?width=1400" alt="Vista aerea da Rocinha, no Rio de Janeiro" loading="lazy"></div>
+          <figcaption>Fonte: <a href="https://commons.wikimedia.org/wiki/File:Rocinha_by_Diego_Baravelli.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons &mdash; detalhes e licen&ccedil;a da fotografia</a>.</figcaption>
+        </figure>
+      </section>
+      <section class="section" id="galeria">
+        <h2>Territórios em imagens<br /><em>e relatos.</em></h2>
+        <p class="lead">
+          Espaços para apresentar paisagens, iniciativas e vozes das
+          comunidades.
+        </p>
+        <div class="media-grid">
+          <figure>
+            <div class="media-slot media-image-slot"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rocinha_by_Diego_Baravelli.jpg?width=1400" alt="Vista urbana da Rocinha, no Rio de Janeiro" loading="lazy"></div>
+            <figcaption>Fonte: <a href="https://commons.wikimedia.org/wiki/File:Rocinha_by_Diego_Baravelli.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons &mdash; detalhes e licen&ccedil;a da fotografia</a>.</figcaption>
+          </figure>
+          <figure>
+            <div class="media-slot media-image-slot"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fibrabanana.jpg" alt="Fibras de bananeira usadas em artesanato no quilombo Ivaporunduva" loading="lazy"></div>
+            <figcaption>Fonte: <a href="https://commons.wikimedia.org/wiki/File:Fibrabanana.jpg" target="_blank" rel="noopener noreferrer">Instituto Socioambiental / Wikimedia Commons &mdash; detalhes e licen&ccedil;a</a>.</figcaption>
+          </figure>
+          <figure>
+            <a class="video-preview" href="https://www.youtube.com/watch?v=FE2GT_LOjNA" target="_blank" rel="noopener noreferrer" aria-label="Abrir no YouTube: Documentario A Ultima Favela, sobre a comunidade do Moinho"><img src="https://img.youtube.com/vi/FE2GT_LOjNA/hqdefault.jpg" alt="Miniatura do v&iacute;deo: Documentario A Ultima Favela, sobre a comunidade do Moinho" loading="lazy"><span>Assistir no YouTube</span></a>
+            <figcaption>
+              Fonte: <a href="https://www.youtube.com/watch?v=FE2GT_LOjNA" target="_blank" rel="noopener noreferrer">A Ultima Favela &mdash; documentario</a>.
+            </figcaption>
+          </figure>
+          <figure>
+            <a class="video-preview" href="https://www.youtube.com/watch?v=aKf_sRqQMeM" target="_blank" rel="noopener noreferrer" aria-label="Abrir no YouTube: Documentario Aguas do Ribeira, com comunidades quilombolas, indigenas e tradicionais"><img src="https://img.youtube.com/vi/aKf_sRqQMeM/hqdefault.jpg" alt="Miniatura do v&iacute;deo: Documentario Aguas do Ribeira, com comunidades quilombolas, indigenas e tradicionais" loading="lazy"><span>Assistir no YouTube</span></a>
+            <figcaption>Fonte: <a href="https://www.youtube.com/watch?v=aKf_sRqQMeM" target="_blank" rel="noopener noreferrer">&Aacute;guas do Ribeira &mdash; document&aacute;rio</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="section explore">
+        <h2>Entender é o começo.<br /><em>Enxergar é o próximo passo.</em></h2>
+        <div class="chapter-list">
+          <a href="conceito.html"
+            ><span>O conceito</span>
+            <h3>Quando a desigualdade tem endereço.</h3>
+            <span class="chapter-action">Entenda</span></a
+          ><a href="realidades.html"
+            ><span>As realidades</span>
+            <h3>Água, território e decisões no Brasil.</h3>
+            <span class="chapter-action">Conheça</span></a
+          ><a href="caminhos.html"
+            ><span>A transformação</span>
+            <h3>Justiça ambiental se constrói em conjunto.</h3>
+            <span class="chapter-action">Participe</span></a
+          >
+        </div>
+      </section>
+      <section class="closing">
+        <p>Defender o ambiente é também</p>
+        <h2>Defender quem<br /><em>vive nele.</em></h2>
+        <a class="button" href="caminhos.html">Conheça caminhos de mudança</a>
+      </section>
+      <section class="section">
+        <h2>Investigar, comparar, participar.</h2>
+        <p>
+          <a href="casos.html">Leia as três fichas de casos</a> ·
+          <a href="mapa.html">Mapa de Casos</a> ·
+          <a href="atividades.html">Atividades para a turma</a>
+        </p>
+      </section>
+      <section class="print-sources">
+        <h2>URLs de referência</h2>
+        <ol></ol>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="index.html" aria-label="Raízes, página inicial"
+            >raízes<span aria-hidden="true">.</span></a
+          >
+          <p>O direito ao futuro<br />começa no lugar onde vivemos.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <a href="index.html" aria-current="page">Início</a
+          ><a href="conceito.html">Entenda</a
+          ><a href="realidades.html">No Brasil</a
+          ><a href="caminhos.html">Caminhos</a><a href="casos.html">Casos</a
+          ><a href="mapa.html">Mapa de Casos</a><a href="fontes.html">Fontes</a>
+        </nav>
+        <p class="footer-about">
+          Um projeto educativo sobre<br />racismo e justiça ambiental.<br /><a
+            href="fontes.html#sobre"
+            >Sobre este projeto</a
+          >
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <span>Conhecimento para transformar territórios.</span
+        ><span>Conteúdo em português · Brasil</span
+        ><a href="#conteudo">Voltar ao início da página</a>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        var el = document.getElementById("heroCarousel");
+        if (!el) return;
+        var slides = el.querySelectorAll(".carousel-slide"),
+          dots = el.querySelectorAll(".carousel-dots button"),
+          current = 0,
+          total = slides.length,
+          timer;
+        function goTo(n) {
+          slides[current].classList.remove("active");
+          dots[current].classList.remove("active");
+          dots[current].setAttribute("aria-selected", "false");
+          current = (n + total) % total;
+          slides[current].classList.add("active");
+          dots[current].classList.add("active");
+          dots[current].setAttribute("aria-selected", "true");
+        }
+        function next() {
+          goTo(current + 1);
+        }
+        dots.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            clearInterval(timer);
+            goTo(parseInt(btn.getAttribute("data-index")));
+            timer = setInterval(next, 4000);
+          });
+        });
+        timer = setInterval(next, 4000);
+      })();
+    </script>
+  </body>
+</html>

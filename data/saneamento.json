@@ -1,0 +1,46 @@
+[
+  {
+    "id": "agua",
+    "rotulo": "Precariedade no abastecimento de água",
+    "valor": 37.78,
+    "unidade": "%",
+    "recorte": "Moradores quilombolas em domicílios particulares permanentes ocupados dentro de Territórios Quilombolas oficialmente delimitados",
+    "periodo": "2022",
+    "fonte": "IBGE, Censo Demográfico 2022; publicação Quilombolas: Alfabetização e características dos domicílios (2024)",
+    "url": "https://www.ibge.gov.br/biblioteca/visualizacao/periodicos/3109/cd_2022_quilombolas_alfabetizacao.pdf",
+    "status": "Confirmado"
+  },
+  {
+    "id": "esgoto",
+    "rotulo": "Precariedade na destinação do esgoto",
+    "valor": 76.02,
+    "unidade": "%",
+    "recorte": "Moradores quilombolas em domicílios particulares permanentes ocupados dentro de Territórios Quilombolas oficialmente delimitados",
+    "periodo": "2022",
+    "fonte": "IBGE, Censo Demográfico 2022; publicação Quilombolas: Alfabetização e características dos domicílios (2024)",
+    "url": "https://www.ibge.gov.br/biblioteca/visualizacao/periodicos/3109/cd_2022_quilombolas_alfabetizacao.pdf",
+    "status": "Confirmado"
+  },
+  {
+    "id": "lixo",
+    "rotulo": "Precariedade na coleta de lixo",
+    "valor": 69.5,
+    "unidade": "%",
+    "recorte": "Moradores quilombolas em domicílios particulares permanentes ocupados dentro de Territórios Quilombolas oficialmente delimitados",
+    "periodo": "2022",
+    "fonte": "IBGE, Censo Demográfico 2022; publicação Quilombolas: Alfabetização e características dos domicílios (2024)",
+    "url": "https://www.ibge.gov.br/biblioteca/visualizacao/periodicos/3109/cd_2022_quilombolas_alfabetizacao.pdf",
+    "status": "Confirmado"
+  },
+  {
+    "id": "combinado",
+    "rotulo": "Alguma precariedade nos três serviços (união, não soma)",
+    "valor": 90.02,
+    "unidade": "%",
+    "recorte": "Moradores quilombolas em domicílios particulares permanentes ocupados dentro de Territórios Quilombolas oficialmente delimitados",
+    "periodo": "2022",
+    "fonte": "IBGE, Censo Demográfico 2022; página O Brasil Quilombola",
+    "url": "https://www.ibge.gov.br/brasil-quilombola/",
+    "status": "Confirmado"
+  }
+]
